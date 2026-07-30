@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ya-valeriy.github.io/Romanova-Textile-Design/sitemap.xml
