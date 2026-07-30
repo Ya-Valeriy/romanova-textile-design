@@ -1,4 +1,13 @@
-# OS files`r`nThumbs.db`r`n.DS_Store`r`nDesktop.ini`r`n`r`n# IDE`r`n.vscode/`r`n.idea/`r`n*.swp`r`n*.swo
+# OS files
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
 
 # AI Assistant memory
 .kimi-memory/

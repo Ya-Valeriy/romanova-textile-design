@@ -79,7 +79,7 @@ body {
     justify-content: center;
     text-align: center;
     position: relative;
-    background: rgba(0, 255, 255, 0.85);
+    background: rgba(0, 255, 255, 0.7);
 }
 
 .hero-image {
@@ -131,7 +131,7 @@ body {
 
 .about {
     padding: 100px 0;
-    background: rgba(44, 44, 44, 0.92);
+    background: #2c2c2c;
 }
 
 .about h2 {
@@ -152,7 +152,8 @@ body {
 
 .portfolio {
     padding: 100px 0;
-    background: rgba(0, 255, 255, 0.85);
+    background: rgba(0, 255, 255, 0.7)
+
 }
 
 .portfolio h2 {
@@ -253,7 +254,7 @@ body {
 
 .services {
     padding: 100px 0;
-    background: rgba(44, 44, 44, 0.92);
+    background: #2c2c2c;
 }
 
 .services h2 {
@@ -296,7 +297,7 @@ body {
 
 .contact {
     padding: 100px 0;
-    background: rgba(0, 255, 255, 0.85);
+    background: rgba(0, 255, 255, 0.7);
 }
 
 .contact h2 {
@@ -324,7 +325,7 @@ body {
 }
 
 .footer {
-    background: rgba(44, 44, 44, 0.92);
+    background: #2c2c2c;
     color: #c9a96e;
     padding: 40px 0;
     text-align: center;
