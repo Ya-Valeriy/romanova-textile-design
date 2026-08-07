@@ -325,6 +325,45 @@ body {
     font-size: 1.1rem;
 }
 
+/* Social media buttons (Telegram, VK) */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 30px;
+    background: #2c2c2c;
+    color: #c9a96e;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.social-btn:hover {
+    background: #00FFFF;
+    color: #2c2c2c;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.social-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
 .footer {
     background: #2c2c2c;
     color: #c9a96e;
@@ -460,6 +499,36 @@ body {
     right: 20px;
 }
 
+/* Image counter (e.g. "3/6") */
+.gallery-counter {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #00FFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    background: rgba(0, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    padding: 6px 18px;
+    border-radius: 30px;
+    z-index: 20001;
+    user-select: none;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Smooth fade transition between gallery images */
+.gallery-image {
+    transition: opacity 0.25s ease;
+}
+
+.gallery-image.fading {
+    opacity: 0;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
     .gallery-back-link {
@@ -486,5 +555,11 @@ body {
     .gallery-image {
         max-width: 85vw;
         max-height: 85vh;
+    }
+
+    .gallery-counter {
+        bottom: 18px;
+        font-size: 14px;
+        padding: 5px 14px;
     }
 }

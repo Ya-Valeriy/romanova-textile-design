@@ -43,6 +43,10 @@ document.addEventListener('DOMContentLoaded', function() {
         galleryOverlay = document.createElement('div');
         galleryOverlay.className = 'gallery-overlay';
 
+        // Image counter (e.g. "3/6")
+        const counter = document.createElement('div');
+        counter.className = 'gallery-counter';
+
         // Back link (top-right corner)
         const backLink = document.createElement('a');
         backLink.className = 'gallery-back-link';
@@ -97,6 +101,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Assemble
         galleryOverlay.appendChild(backLink);
+        galleryOverlay.appendChild(counter);
         galleryOverlay.appendChild(prevBtn);
         galleryOverlay.appendChild(img);
         galleryOverlay.appendChild(nextBtn);
@@ -105,7 +110,11 @@ document.addEventListener('DOMContentLoaded', function() {
         // Store cleanup
         galleryOverlay._cleanup = function() {
             document.removeEventListener('keydown', onKeyDown);
+            document.body.style.overflow = '';
         };
+
+        // Prevent background scrolling while gallery is open
+        document.body.style.overflow = 'hidden';
 
         // Show current image
         showImage(currentIndex);
@@ -118,14 +127,37 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function showImage(index) {
         const img = galleryOverlay.querySelector('.gallery-image');
-        img.src = currentImages[index];
+        const counter = galleryOverlay.querySelector('.gallery-counter');
 
-        // Update button visibility
-        const prevBtn = galleryOverlay.querySelector('.gallery-prev');
-        const nextBtn = galleryOverlay.querySelector('.gallery-next');
+        // Fade out current image before swapping
+        img.classList.add('fading');
 
-        prevBtn.style.display = index === 0 ? 'none' : 'flex';
-        nextBtn.style.display = index === currentImages.length - 1 ? 'none' : 'flex';
+        setTimeout(function() {
+            img.src = currentImages[index];
+            img.classList.remove('fading');
+
+            // Update counter
+            counter.textContent = (index + 1) + ' / ' + currentImages.length;
+
+            // Update button visibility
+            const prevBtn = galleryOverlay.querySelector('.gallery-prev');
+            const nextBtn = galleryOverlay.querySelector('.gallery-next');
+
+            prevBtn.style.display = index === 0 ? 'none' : 'flex';
+            nextBtn.style.display = index === currentImages.length - 1 ? 'none' : 'flex';
+        }, 200);
+
+        // Preload adjacent images for smoother navigation
+        preloadAdjacent(index);
+    }
+
+    function preloadAdjacent(index) {
+        [index - 1, index + 1].forEach(function(i) {
+            if (i >= 0 && i < currentImages.length) {
+                const pre = new Image();
+                pre.src = currentImages[i];
+            }
+        });
     }
 
     function navigate(direction) {
