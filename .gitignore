@@ -11,3 +11,9 @@ Desktop.ini
 
 # AI Assistant memory
 .kimi-memory/
+
+# Локальные экранные снимки и служебные папки
+_preview/
+_probe/
+_verify/
+_backup-original-photos/

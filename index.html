@@ -92,61 +92,41 @@
     <section class="portfolio" id="portfolio">
         <div class="container">
             <h2>Портфолио</h2>
-            <div class="portfolio-grid">
-                <div class="portfolio-item">
-                    <div class="portfolio-image" role="img" aria-label="Фотография работы 1 из портфолио текстильного дизайна"></div>
-                    <div class="portfolio-overlay">
-                        <!-- РЕДАКТИРУЙТЕ: Название работы 1 -->
-                        <h3>Название работы 1</h3>
-                        <!-- РЕДАКТИРУЙТЕ: Описание работы 1 -->
-                        <p>Описание работы 1</p>
+            <div class="carousel" id="portfolio-carousel" aria-roledescription="carousel" aria-label="Работы из портфолио">
+                <button class="carousel-arrow carousel-prev" type="button" aria-label="Предыдущее фото">&#10094;</button>
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="carousel-track">
+                        <!-- Слайды без подписей: фото собираются из portfolio/ в script.js -->
+                        <div class="carousel-slide" data-src="portfolio/object_1_miniature.jpg">
+                            <h3></h3>
+                            <p></p>
+                        </div>
+                        <div class="carousel-slide" data-src="portfolio/object_2_miniature.jpg">
+                            <h3></h3>
+                            <p></p>
+                        </div>
+                        <div class="carousel-slide" data-src="portfolio/object_3_miniature.jpg">
+                            <h3></h3>
+                            <p></p>
+                        </div>
+                        <div class="carousel-slide" data-src="portfolio/object_4_miniature.jpg">
+                            <h3></h3>
+                            <p></p>
+                        </div>
+                        <div class="carousel-slide" data-src="portfolio/object_5_miniature.jpg">
+                            <h3></h3>
+                            <p></p>
+                        </div>
+                        <div class="carousel-slide" data-src="portfolio/object_6_miniature.jpg">
+                            <h3></h3>
+                            <p></p>
+                        </div>
                     </div>
                 </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image" role="img" aria-label="Фотография работы 2 из портфолио текстильного дизайна"></div>
-                    <div class="portfolio-overlay">
-                        <!-- РЕДАКТИРУЙТЕ: Название работы 2 -->
-                        <h3>Название работы 2</h3>
-                        <!-- РЕДАКТИРУЙТЕ: Описание работы 2 -->
-                        <p>Описание работы 2</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image" role="img" aria-label="Фотография работы 3 из портфолио текстильного дизайна"></div>
-                    <div class="portfolio-overlay">
-                        <!-- РЕДАКТИРУЙТЕ: Название работы 3 -->
-                        <h3>Название работы 3</h3>
-                        <!-- РЕДАКТИРУЙТЕ: Описание работы 3 -->
-                        <p>Описание работы 3</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image" role="img" aria-label="Фотография работы 4 из портфолио текстильного дизайна"></div>
-                    <div class="portfolio-overlay">
-                        <!-- РЕДАКТИРУЙТЕ: Название работы 4 -->
-                        <h3>Название работы 4</h3>
-                        <!-- РЕДАКТИРУЙТЕ: Описание работы 4 -->
-                        <p>Описание работы 4</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image" role="img" aria-label="Фотография работы 5 из портфолио текстильного дизайна"></div>
-                    <div class="portfolio-overlay">
-                        <!-- РЕДАКТИРУЙТЕ: Название работы 5 -->
-                        <h3>Название работы 5</h3>
-                        <!-- РЕДАКТИРУЙТЕ: Описание работы 5 -->
-                        <p>Описание работы 5</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image" role="img" aria-label="Фотография работы 6 из портфолио текстильного дизайна"></div>
-                    <div class="portfolio-overlay">
-                        <!-- РЕДАКТИРУЙТЕ: Название работы 6 -->
-                        <h3>Название работы 6</h3>
-                        <!-- РЕДАКТИРУЙТЕ: Описание работы 6 -->
-                        <p>Описание работы 6</p>
-                    </div>
-                </div>
+                <button class="carousel-arrow carousel-next" type="button" aria-label="Следующее фото">&#10095;</button>
+                <div class="carousel-counter" aria-hidden="true"></div>
+                <div class="carousel-progress" aria-hidden="true"></div>
+                <p class="carousel-hint">Кликните по фото для просмотра на весь экран</p>
             </div>
         </div>
     </section>
