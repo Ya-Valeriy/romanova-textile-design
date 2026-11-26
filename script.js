@@ -338,9 +338,9 @@ document.addEventListener('DOMContentLoaded', function () {
     viewport.addEventListener('touchend', pointerUp);
     viewport.addEventListener('touchcancel', pointerUp);
 
-    /* ===== Полноэкранный просмотр по клику на фото ===== */
+    /* ===== Полноэкранный просмотр по клику на фото =====
+       Только увеличенная фотография и кнопка закрытия — без листания. */
     let lightbox = null;
-    let lightboxIndex = 0;
     let savedScrollY = 0;
 
     function createLightbox() {
@@ -351,20 +351,12 @@ document.addEventListener('DOMContentLoaded', function () {
         overlay.setAttribute('aria-label', 'Просмотр фотографии в полном экране');
 
         overlay.innerHTML =
-            '<button class="lightbox-close" type="button" aria-label="Закрыть">&#10005;</button>' +
-            '<button class="lightbox-nav lightbox-prev" type="button" aria-label="Предыдущее фото">&#10094;</button>' +
-            '<img class="lightbox-image" alt="">' +
-            '<button class="lightbox-nav lightbox-next" type="button" aria-label="Следующее фото">&#10095;</button>' +
-            '<div class="lightbox-counter" aria-hidden="true"></div>';
+            '<button class="lightbox-close" type="button" aria-label="Закрыть фотографию">&#10005;</button>' +
+            '<img class="lightbox-image" alt="">';
 
         const img = overlay.querySelector('.lightbox-image');
-        const counter = overlay.querySelector('.lightbox-counter');
-        const prev = overlay.querySelector('.lightbox-prev');
-        const next = overlay.querySelector('.lightbox-next');
 
         overlay.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
-        prev.addEventListener('click', function () { lightboxStep(-1); });
-        next.addEventListener('click', function () { lightboxStep(1); });
 
         /* клик по фону (но не по самой фотографии) закрывает просмотр */
         overlay.addEventListener('click', function (e) {
@@ -372,20 +364,11 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         function onKeyDown(e) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                lightboxStep(-1);
-            } else if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                lightboxStep(1);
-            }
+            if (e.key === 'Escape') closeLightbox();
         }
         document.addEventListener('keydown', onKeyDown);
 
         overlay._img = img;
-        overlay._counter = counter;
         overlay._cleanup = function () {
             document.removeEventListener('keydown', onKeyDown);
         };
@@ -394,18 +377,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return overlay;
     }
 
-    function showLightboxImage(index) {
-        lightboxIndex = ((index % total) + total) % total;
-        lightbox._img.src = slides[lightboxIndex].src;
-        lightbox._img.alt = ALT_TEXT;
-        lightbox._counter.textContent = (lightboxIndex + 1) + ' / ' + total;
-    }
-
-    function lightboxStep(direction) {
-        showLightboxImage(lightboxIndex + direction);
-    }
-
-    function openLightbox(index) {
+    function openLightbox(src) {
         if (!lightbox) lightbox = createLightbox();
 
         savedScrollY = window.scrollY;
@@ -415,7 +387,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // до первого показа окно не должно анимировать появление фотографии
         lightbox.classList.add('no-transition');
-        showLightboxImage(index);
+        lightbox._img.src = src;
+        lightbox._img.alt = ALT_TEXT;
         lightbox._img.offsetWidth;
         window.requestAnimationFrame(function () {
             lightbox.classList.remove('no-transition');
@@ -454,9 +427,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const slide = e.target.closest('.carousel-slide');
         if (!slide) return;
 
-        const real = realSlideElements();
-        const index = Array.prototype.indexOf.call(real, slide);
-        openLightbox(index >= 0 ? index : currentIndex);
+        const img = slide.querySelector('img');
+        if (!img) return;
+
+        // открываем именно ту фотографию, по которой кликнули
+        const src = img.getAttribute('src');
+        if (!src) return;
+        openLightbox(src);
     });
 
     /* ===== События карусели ===== */
