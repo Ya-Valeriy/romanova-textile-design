@@ -113,6 +113,14 @@ body {
     margin-bottom: 30px;
 }
 
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
 .btn {
     display: inline-block;
     padding: 15px 40px;
@@ -120,14 +128,28 @@ body {
     color: #2c2c2c;
     text-decoration: none;
     font-weight: 600;
+    text-align: center;
     border-radius: 50px;
+    white-space: nowrap;
     transition: all 0.3s ease;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #c9a96e;
+    padding: 13px 38px;
+    color: #2c2c2c;
 }
 
 .btn:hover {
     background: #b8924f;
     color: #fff;
     transform: translateY(-3px);
+}
+
+.btn-outline:hover {
+    background: #c9a96e;
+    color: #2c2c2c;
 }
 
 .about {
@@ -516,6 +538,22 @@ body.lightbox-open .header {
 
     .hero-content {
         padding: 20px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        max-width: 320px;
+        padding: 14px 24px;
+        white-space: normal;
+    }
+
+    .hero-actions .btn-outline {
+        padding: 12px 22px;
     }
 
     .contact-info {

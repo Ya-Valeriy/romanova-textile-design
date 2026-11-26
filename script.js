@@ -132,6 +132,23 @@ document.addEventListener('DOMContentLoaded', function () {
         const position = edgeCount() + currentIndex;
         const base = -position * stepWidth();
         track.style.transform = 'translateX(' + (base + (offset || 0)) + 'px)';
+        positionArrows();
+    }
+
+    /* Стрелки держим на уровне середины фотографии, а не центра всей карусели
+       (под счётчиком и подсказкой высота блока больше, чем у картинки). */
+    function positionArrows() {
+        const real = realSlideElements();
+        const slide = real[currentIndex] || real[0];
+        if (!slide) return;
+
+        const carouselRect = carousel.getBoundingClientRect();
+        const slideRect = slide.getBoundingClientRect();
+        const center = slideRect.top + slideRect.height / 2 - carouselRect.top;
+        const value = Math.round(center) + 'px';
+
+        prevBtn.style.top = value;
+        nextBtn.style.top = value;
     }
 
     function render(animate) {
@@ -480,8 +497,15 @@ document.addEventListener('DOMContentLoaded', function () {
             render(false);
             void track.offsetWidth;
             render(true);
+            positionArrows();
         }, 120);
     });
+
+    /* Стрелки не должны уезжать при загрузке картинок и смене шрифтов:
+       слайды держат фиксированные пропорции, но высота блока может измениться. */
+    window.addEventListener('load', positionArrows);
+    window.setTimeout(positionArrows, 300);
+    document.fonts.ready.then(positionArrows);
 
     document.addEventListener('visibilitychange', function () {
         if (document.hidden) {
